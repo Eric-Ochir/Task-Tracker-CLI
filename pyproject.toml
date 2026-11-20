@@ -1,0 +1,3 @@
+[tool.pytets.ini_options]
+pythonpath = ["src"]
+testpaths = ["test"]

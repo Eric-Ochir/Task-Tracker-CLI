@@ -1,0 +1,25 @@
+#Virtual environment
+.venv/
+
+#Local database files(My tasks)
+.db
+.sqlite
+.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Python bytecode & test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Environment variables & secrets
+.env
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
