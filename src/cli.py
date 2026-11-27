@@ -13,8 +13,7 @@ class Task_Cli:
     _delete_method: Private method for parsing arguments of delete command. User can enter ID of task that will be deleted.
     parse method: Method to parse the arguments when user enters them.
     """
-    def __init__(self, db):
-        self.db = db
+    def __init__(self):
         self.parser = argparse.ArgumentParser()
         self.subparser = self.parser.add_subparsers(dest="command", required=True)
         self._add_command()
@@ -35,7 +34,7 @@ class Task_Cli:
         """
         This method defines parser for parsing arguments of list command and sets its optional arguments. If user won't pass any argument it will set list all as default.
         """
-        list_parser = self.subparser.add_parser("list", type=str, help="List tasks (all tasks by default)")
+        list_parser = self.subparser.add_parser("list", help="List tasks (all tasks by default)")
         list_parser.add_argument("--starting", type=int, help="Starting point of list of task")
         list_parser.add_argument("--ending", type=int, help="Starting point of list of task")
         list_parser.add_argument("--id", type=int, help="ID of printing task")
@@ -45,7 +44,7 @@ class Task_Cli:
         """
         This method defines parser for update command along with its positional argument "id" and positional arguments name, deadline, status which are things user can update.
         """
-        update_parser = self.subparser.add_parser("update", type=str, help="Update name of task")
+        update_parser = self.subparser.add_parser("update", help="Update name of task")
         update_parser.add_argument("id", type=int, help="ID of updating task")
         update_parser.add_argument("--name", type=str, help="New task name")
         update_parser.add_argument("--deadline", type=str, help="New task deadline(e.g., 01-11-2002)")
@@ -55,11 +54,13 @@ class Task_Cli:
         """
         This method defines parser for delete command along with its only positional argument "id". 
         """
-        delete_parser = self.subparser.add_parser("delete", type=str, help="Delete task")
+        delete_parser = self.subparser.add_parser("delete", help="Delete task")
         delete_parser.add_argument("id", type=int, help="ID of deleting task")
 
-    def parse(self):
+    def parse(self, raw_args=None):
         """
         This method is for running the parsing process to put user input into parser. 
+        Passing raw_args parameter is for testing the CLI obj. I will pass list of fake strings when I test it. Assigning it to None is way to handle when applicaion deal with actual user inputs. 
         """
-        return self.parser.parse_args()
+        #Commit this change to git
+        return self.parser.parse_args(raw_args)
