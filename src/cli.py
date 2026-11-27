@@ -62,5 +62,4 @@ class Task_Cli:
         This method is for running the parsing process to put user input into parser. 
         Passing raw_args parameter is for testing the CLI obj. I will pass list of fake strings when I test it. Assigning it to None is way to handle when applicaion deal with actual user inputs. 
         """
-        #Commit this change to git
         return self.parser.parse_args(raw_args)
