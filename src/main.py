@@ -66,12 +66,13 @@ def main():
                     raise("Task ID is out range")
                 db.delete_task(args.id)
                 print(f"Task with ID {args.id} is deleted")
-
+        
     except ValueError as e:
         print(f"Input Error: {e}")
     except SystemError:
         pass
-
+    finally:
+        conn.close()
 
 
 if __name__ == "__main__":
