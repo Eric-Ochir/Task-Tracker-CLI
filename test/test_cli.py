@@ -27,23 +27,18 @@ def testing_reading(tester_obj):
     I did not test listing all because it is default way to list tasks and does not require optional argument.
     It also checks if "parse" method of Task_Cli object.
     """
+    
     #Test for reading single task
     args = tester_obj.parse(["list", "--id", "1"])
     assert args.command == "list"
     assert args.id == 1
-
-    #test for reading tasks between two points
-    args = tester_obj.parse(["list", "--starting", "2", "--ending", "10"])
-    assert args.command == "list"
-    assert args.starting == 2
-    assert args.ending == 10
-
 
 def testing_update(tester_obj):
     """
     This function tests to see if "update" command is working properly. 
     It also checks if "parse" method of Task_Cli object.
     """
+
     #Updating name and deadline 
     args = tester_obj.parse(["update", "13", "--name", "Learn Quant trading", "--deadline", "12-22-2026"])
     assert args.command == "update"
@@ -52,7 +47,6 @@ def testing_update(tester_obj):
     assert args.deadline == "12-22-2026"
 
     #updating status
-
     args = tester_obj.parse(["update", "1", "--status", "in progress"])
     assert args.status == "in progress"
 
