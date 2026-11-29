@@ -15,6 +15,7 @@ class Task_Cli:
     """
     def __init__(self):
         self.parser = argparse.ArgumentParser()
+        self.parser.add_argument("--table", type=str, help="Name of the table")
         self.subparser = self.parser.add_subparsers(dest="command", required=True)
         self._add_command()
         self._list_command()
@@ -35,8 +36,6 @@ class Task_Cli:
         This method defines parser for parsing arguments of list command and sets its optional arguments. If user won't pass any argument it will set list all as default.
         """
         list_parser = self.subparser.add_parser("list", help="List tasks (all tasks by default)")
-        list_parser.add_argument("--starting", type=int, help="Starting point of list of task")
-        list_parser.add_argument("--ending", type=int, help="Starting point of list of task")
         list_parser.add_argument("--id", type=int, help="ID of printing task")
 
 
