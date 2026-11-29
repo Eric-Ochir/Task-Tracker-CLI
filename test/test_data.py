@@ -28,12 +28,12 @@ def test_crud_task(tester_model):
     tester_model.add_task("Complete task tracker project", "12-01-2026")
     result = tester_model.get_task(1)
     assert len(result) == 4
-    first_task = str(tester_model)
+    first_task = tester_model.row_list()[0]
     assert first_task == "1. Complete task tracker project deadline: 12-01-2026 status: not started"
 
     #Updating task_name, and its status
     tester_model.update_task_name("Add chat bot to task tracker", 1)
-    updated = str(tester_model)
+    updated = tester_model.row_list()[0]
     assert updated == "1. Add chat bot to task tracker deadline: 12-01-2026 status: not started"
 
     #Updating task_deadline
@@ -55,3 +55,7 @@ def test_crud_task(tester_model):
     tester_model.delete_task(1)
     rows = tester_model.connection.execute(f"SELECT * FROM {tester_model.table_name}").fetchall()
     assert rows == []
+def test_len_of_table(tester_model):
+    tester_model.add_task("Complete homework", "11-30-3020")
+    length = tester_model.table_size()
+    assert length == 1
