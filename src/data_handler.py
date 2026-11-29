@@ -65,7 +65,7 @@ class Task_table:
         self.connection.execute(f"DELETE FROM {self.table_name} WHERE id = ?", (id,))
         self.connection.commit()
 
-    def row_list(self):
+    def row_dict(self):
         """
         This method is for printing tasks in the table. It iterates through each row of table and prints them.
         """
